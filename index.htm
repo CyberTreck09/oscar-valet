@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OSCAR VALET | Arrival Management Specialists</title>
+
+    <!-- Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Scripts & Frameworks -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/lenis@1.0.45/dist/lenis.min.js"></script>
+
+    <style>
+      :root {
+        --primary-navy: #0d1a33;
+        --deep-navy: #1a2a4a;
+        --steel-blue: #1a3a5c;
+        --gold: #c8a84b;
+        --cream: #e8d9b0;
+        --ivory: #f5f0e8;
+        --mist-blue: #8da0bb;
+      }
+
+      body {
+        background-color: var(--primary-navy);
+        color: var(--ivory);
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+        line-height: 1.6;
+      }
+
+      .font-display {
+        font-family: "Playfair Display", serif;
+      }
+
+      .nav-glass {
+        transition: all 0.5s ease;
+        border-bottom: 1px solid transparent;
+      }
+      .nav-scrolled {
+        background: rgba(13, 26, 51, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--gold);
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+      }
+
+      /* Hero Shine CTA */
+      .cta-gold {
+        background: var(--gold);
+        color: var(--primary-navy);
+        position: relative;
+        overflow: hidden;
+        transition: transform 0.3s ease;
+      }
+      .cta-gold:hover {
+        transform: translateY(-3px);
+      }
+      .cta-gold::after {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -60%;
+        width: 20%;
+        height: 200%;
+        background: rgba(255, 255, 255, 0.4);
+        transform: rotate(30deg);
+        transition: 0s;
+      }
+      .cta-gold:hover::after {
+        left: 120%;
+        transition: 0.8s;
+      }
+
+      /* Section Spacing */
+      section {
+        padding: 120px 0;
+      }
+      .hero-height {
+        height: 100vh;
+        padding: 0;
+      }
+
+      /* Typography Utilities */
+      .text-balance {
+        text-wrap: balance;
+      }
+      .letter-spacing-widest {
+        letter-spacing: 0.3em;
+      }
+
+      /* Custom Scrollbar for modern browsers */
+      ::-webkit-scrollbar {
+        width: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--primary-navy);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--gold);
+      }
+
+      .arabic-text {
+        direction: rtl;
+      }
+
+      /* Reveal Clip */
+      .reveal-up {
+        clip-path: inset(100% 0 0 0);
+      }
+
+      /* Comparison Table Styling */
+      .diff-card {
+        border-left: 1px solid rgba(200, 168, 75, 0.2);
+        padding-left: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVIGATION -->
+    <nav
+      id="navbar"
+      class="fixed top-0 w-full z-[110] px-8 py-8 flex justify-between items-center nav-glass"
+    >
+      <div class="flex items-center gap-3">
+        <div
+          class="w-10 h-10 border border-gold flex items-center justify-center"
+        >
+          <span class="text-gold font-bold text-xl">O</span>
+        </div>
+        <div>
+          <h1
+            class="text-white font-display font-bold tracking-widest text-xl leading-none"
+          >
+            OSCAR <span class="text-gold uppercase">Valet</span>
+          </h1>
+          <p
+            class="text-[9px] text-gold tracking-[0.2em] uppercase arabic-text"
+          >
+            خدمة صف السيارات
+          </p>
+        </div>
+      </div>
+
+      <button
+        id="menuBtn"
+        class="px-8 py-2 rounded-full border border-gold text-gold font-bold text-xs tracking-widest hover:bg-gold hover:text-navy transition-all"
+      >
+        MENU
+      </button>
+    </nav>
+
+    <!-- 🧩 SECTION 1: HERO -->
+    <section
+      class="hero-height relative w-full flex items-center px-8 lg:px-24 overflow-hidden"
+    >
+      <div id="hero-bg" class="absolute inset-0 z-0 scale-110 opacity-0">
+        <div
+          class="absolute inset-0 bg-gradient-to-b from-[#0d1a33cc] via-[#0d1a3399] to-[#0d1a33] z-10"
+        ></div>
+        <img
+          src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&q=80&w=1920"
+          alt="Luxury Arrival"
+          class="w-full h-full object-cover"
+        />
+      </div>
+
+      <div class="relative z-20 w-full max-w-5xl">
+        <div
+          id="hero-line"
+          class="h-[1px] bg-gold w-full origin-left mb-12 opacity-30"
+        ></div>
+        <h1
+          id="hero-title"
+          class="font-display text-6xl lg:text-9xl text-cream leading-[0.9] mb-8 italic"
+        >
+          The first minutes<br />decide everything.
+        </h1>
+        <p
+          id="hero-sub"
+          class="text-mist-blue text-lg lg:text-xl max-w-2xl mb-12 opacity-0 transform translate-y-10"
+        >
+          Before guests step inside, they’ve already formed an impression. At
+          hotels, clinics, and high-level events—arrival is where that
+          impression begins.
+        </p>
+        <div id="hero-ctas" class="flex flex-wrap gap-6 opacity-0">
+          <button
+            class="cta-gold px-10 py-5 rounded-full font-bold tracking-widest text-xs"
+          >
+            PLAN YOUR SETUP
+          </button>
+          <button
+            class="border border-gold/50 text-cream px-10 py-5 rounded-full font-bold tracking-widest text-xs hover:bg-gold/10 transition-all"
+          >
+            WORK WITH US
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="absolute bottom-12 right-12 text-gold/10 font-display text-[20vw] leading-none pointer-events-none"
+      >
+        01
+      </div>
+    </section>
+
+    <!-- 🧩 SECTION 2 & 3: THE PROBLEM & CONSEQUENCE -->
+    <section class="bg-[#0a1224] relative overflow-hidden">
+      <div class="container mx-auto px-8 lg:px-24">
+        <div class="grid lg:grid-cols-2 gap-24 items-start">
+          <div class="sticky top-32">
+            <h2
+              class="text-gold letter-spacing-widest text-sm font-bold mb-6 uppercase"
+            >
+              The Critical Failure
+            </h2>
+            <h3
+              class="font-display text-5xl lg:text-7xl text-cream leading-tight"
+            >
+              This is where most operations lose control
+            </h3>
+          </div>
+          <div class="space-y-32 py-12">
+            <div class="reveal-trigger">
+              <p class="text-2xl text-mist-blue mb-12">
+                Cars arrive at the same time. Guests hesitate. The entrance
+                becomes unclear. Staff start reacting instead of leading.
+              </p>
+              <p class="text-4xl font-display text-gold italic">
+                It only takes a few minutes for things to feel disorganized.
+              </p>
+            </div>
+
+            <div class="reveal-trigger border-t border-gold/20 pt-12">
+              <h4 class="font-display text-4xl text-cream mb-8">
+                And once that first moment feels off, it stays with people.
+              </h4>
+              <ul class="space-y-6 text-mist-blue text-lg">
+                <li class="flex gap-4">
+                  <span class="text-gold">01</span> At a hotel, it affects how
+                  your brand is experienced.
+                </li>
+                <li class="flex gap-4">
+                  <span class="text-gold">02</span> At a clinic, it affects how
+                  patients feel before they walk in.
+                </li>
+                <li class="flex gap-4">
+                  <span class="text-gold">03</span> At a corporate location, it
+                  affects how professional everything appears.
+                </li>
+                <li class="flex gap-4">
+                  <span class="text-gold">04</span> At an event, it changes the
+                  tone completely.
+                </li>
+              </ul>
+              <p class="mt-12 text-xl text-ivory">
+                You don’t get that moment back. Even if everything inside is
+                perfect, people remember how it started.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🧩 SECTION 4 & 5: REFRAME & POSITIONING -->
+    <section class="bg-deep-navy">
+      <div class="container mx-auto px-8 lg:px-24">
+        <div class="max-w-4xl">
+          <h2 class="font-display text-6xl lg:text-8xl text-cream mb-12">
+            This has never been about parking cars.
+          </h2>
+          <div class="grid md:grid-cols-2 gap-12 text-mist-blue text-lg mb-24">
+            <p>
+              Moving a car is easy. Managing arrival is not. Real arrival
+              management means handling pressure when many guests arrive at
+              once, keeping the entrance clear, and making everything feel calm
+              when it could easily become chaotic.
+            </p>
+            <p class="text-gold font-bold">
+              That is where most valet services fall short.
+            </p>
+          </div>
+
+          <div
+            class="bg-primary-navy p-12 lg:p-20 border border-gold/20 relative overflow-hidden"
+          >
+            <div
+              class="absolute top-0 right-0 p-8 opacity-10 font-display text-9xl"
+            >
+              "
+            </div>
+            <h3 class="font-display text-4xl text-cream mb-8">
+              We manage arrival like it actually matters.
+            </h3>
+            <p class="text-xl text-mist-blue leading-relaxed max-w-2xl">
+              At Oscar Valet, arrival is not treated as a side service. It is
+              treated as part of the experience. We design it. We structure it.
+              We control it in real time.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🧩 SECTION 6: AUTHORITY -->
+    <section class="bg-ivory text-primary-navy">
+      <div class="container mx-auto px-8 lg:px-24">
+        <div class="grid lg:grid-cols-2 gap-20">
+          <div>
+            <h2 class="font-display text-6xl mb-8">
+              Built through real operations, not theory.
+            </h2>
+            <p class="text-xl mb-12 text-slate-600 italic">
+              This is not something we are trying to figure out. This is what we
+              do.
+            </p>
+          </div>
+          <div class="space-y-12">
+            <div class="grid grid-cols-2 gap-8">
+              <div>
+                <span class="block text-4xl font-display text-gold mb-2"
+                  >Years</span
+                >
+                <p class="text-sm uppercase tracking-widest font-bold">
+                  Of experience across hotels, clinics & corporate.
+                </p>
+              </div>
+              <div>
+                <span class="block text-4xl font-display text-gold mb-2"
+                  >Trained</span
+                >
+                <p class="text-sm uppercase tracking-widest font-bold">
+                  Large team of professional drivers.
+                </p>
+              </div>
+            </div>
+            <p class="text-lg">
+              We’ve seen what happens when arrival is not structured. We know
+              exactly how to keep it under control when timing, space, and
+              expectations collide.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🧩 SECTION 8: THE DIFFERENCE (THE "VS" SECTION) -->
+    <section class="bg-primary-navy border-y border-gold/10">
+      <div class="container mx-auto px-8 lg:px-24">
+        <h2 class="font-display text-5xl text-center text-cream mb-20">
+          Most teams react. We operate.
+        </h2>
+        <div class="grid md:grid-cols-2 gap-0 border border-gold/20">
+          <div class="p-12 border-r border-gold/20 opacity-50">
+            <h4
+              class="text-gold uppercase tracking-widest text-xs font-bold mb-8"
+            >
+              Typical Valet
+            </h4>
+            <ul class="space-y-6 text-mist-blue">
+              <li>• Wait for cars to arrive</li>
+              <li>• Adjust as things happen</li>
+              <li>• Try to keep up with the situation</li>
+            </ul>
+          </div>
+          <div class="p-12 bg-deep-navy">
+            <h4
+              class="text-gold uppercase tracking-widest text-xs font-bold mb-8"
+            >
+              Oscar Valet
+            </h4>
+            <ul class="space-y-6 text-ivory">
+              <li>• Plan for peak arrival before it happens</li>
+              <li>• Assign drivers based on real demand</li>
+              <li>• Position the team for flow, not just coverage</li>
+              <li>• Coordinate actively during the operation</li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-12 text-center">
+          <p class="text-gold font-display text-2xl italic">
+            Result: Less confusion. Less pressure. More control.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🧩 SECTION 9 & 10: WHERE & PROCESS -->
+    <section class="bg-deep-navy">
+      <div class="container mx-auto px-8 lg:px-24">
+        <div class="grid lg:grid-cols-2 gap-32">
+          <div>
+            <h2 class="font-display text-5xl text-cream mb-12">
+              Where this matters
+            </h2>
+            <div class="space-y-4">
+              <div
+                class="py-4 border-b border-gold/10 flex justify-between group cursor-default"
+              >
+                <span class="text-xl group-hover:text-gold transition-colors"
+                  >Hotels & Hospitality</span
+                >
+                <span class="text-gold opacity-0 group-hover:opacity-100"
+                  >→</span
+                >
+              </div>
+              <div
+                class="py-4 border-b border-gold/10 flex justify-between group cursor-default"
+              >
+                <span class="text-xl group-hover:text-gold transition-colors"
+                  >Clinics & Healthcare</span
+                >
+                <span class="text-gold opacity-0 group-hover:opacity-100"
+                  >→</span
+                >
+              </div>
+              <div
+                class="py-4 border-b border-gold/10 flex justify-between group cursor-default"
+              >
+                <span class="text-xl group-hover:text-gold transition-colors"
+                  >Corporate Offices</span
+                >
+                <span class="text-gold opacity-0 group-hover:opacity-100"
+                  >→</span
+                >
+              </div>
+              <div
+                class="py-4 border-b border-gold/10 flex justify-between group cursor-default"
+              >
+                <span class="text-xl group-hover:text-gold transition-colors"
+                  >Event Venues</span
+                >
+                <span class="text-gold opacity-0 group-hover:opacity-100"
+                  >→</span
+                >
+              </div>
+            </div>
+          </div>
+          <div class="bg-primary-navy p-12 border-l-4 border-gold">
+            <h2 class="font-display text-4xl text-cream mb-8">
+              Simple on your side.<br />Structured on ours.
+            </h2>
+            <ol class="space-y-8 text-mist-blue">
+              <li>
+                <span class="text-gold font-bold mr-4">01</span> You tell us
+                about your setup.
+              </li>
+              <li>
+                <span class="text-gold font-bold mr-4">02</span> We identify the
+                pressure points.
+              </li>
+              <li>
+                <span class="text-gold font-bold mr-4">03</span> We design the
+                right approach.
+              </li>
+              <li>
+                <span class="text-gold font-bold mr-4">04</span> We execute with
+                control.
+              </li>
+            </ol>
+            <p class="mt-12 text-ivory italic">
+              So you don’t have to think about what’s happening outside.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 🧩 SECTION 11 & 12: THE CLOSE -->
+    <section class="bg-primary-navy text-center py-32">
+      <div class="container mx-auto px-8">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="font-display text-5xl lg:text-7xl text-cream mb-12">
+            People don’t separate the arrival from the experience.
+          </h2>
+          <p class="text-2xl text-mist-blue mb-16 italic">
+            They don’t think: "The event was good, but arrival was chaotic."
+            <br class="hidden md:block" />
+            They feel the whole thing as one.
+          </p>
+
+          <div class="h-[1px] bg-gold w-24 mx-auto mb-16"></div>
+
+          <h3 class="font-display text-4xl text-gold mb-12">
+            Let’s make sure it starts the right way.
+          </h3>
+          <button
+            class="cta-gold px-12 py-6 rounded-full font-bold tracking-[0.2em] text-sm"
+          >
+            CONTACT OSCAR VALET
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bg-[#050b1a] py-12 border-t border-white/5">
+      <div
+        class="container mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8"
+      >
+        <p class="text-mist-blue text-sm">
+          © 2024 OSCAR VALET. All Rights Reserved.
+        </p>
+        <div class="flex gap-8 text-xs tracking-widest text-gold font-bold">
+          <a href="#">INSTAGRAM</a>
+          <a href="#">WHATSAPP</a>
+          <a href="#" class="arabic-text">العربية</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Smooth Scroll
+      const lenis = new Lenis();
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      // --- GSAP ANIMATIONS ---
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 1. Hero Entrance
+      const tl = gsap.timeline();
+      tl.to("#hero-bg", {
+        opacity: 1,
+        scale: 1,
+        duration: 2,
+        ease: "power3.out",
+      })
+        .from("#hero-line", { scaleX: 0, duration: 1.5 }, "-=1.5")
+        .from("#hero-title", { y: 50, opacity: 0, duration: 1.2 }, "-=1")
+        .to("#hero-sub", { y: 0, opacity: 1, duration: 1 }, "-=0.8")
+        .to("#hero-ctas", { opacity: 1, duration: 1 }, "-=0.5");
+
+      // 2. Navbar Scroll
+      ScrollTrigger.create({
+        start: "top -100",
+        onEnter: () =>
+          document.getElementById("navbar").classList.add("nav-scrolled"),
+        onLeaveBack: () =>
+          document.getElementById("navbar").classList.remove("nav-scrolled"),
+      });
+
+      // 3. Generic Reveal for Sections
+      gsap.utils.toArray(".reveal-trigger").forEach((elem) => {
+        gsap.from(elem, {
+          scrollTrigger: {
+            trigger: elem,
+            start: "top 85%",
+          },
+          y: 50,
+          opacity: 0,
+          duration: 1.2,
+          ease: "power3.out",
+        });
+      });
+
+      // 4. List Stagger in Section 9
+      gsap.from(".group", {
+        scrollTrigger: {
+          trigger: ".space-y-4",
+          start: "top 80%",
+        },
+        x: -30,
+        opacity: 0,
+        stagger: 0.2,
+        duration: 1,
+        ease: "power2.out",
+      });
+    </script>
+  </body>
+</html>
